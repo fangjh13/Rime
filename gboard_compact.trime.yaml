@@ -5,7 +5,7 @@
 # 需要稍高时改为210或220。不要仅改key_height。
 # 默认中文模式；z为原始字母；长按B/L/句号发送半角分号。
 # 角标中的单个空格用于隐藏长按标签，不影响长按功能。
-config_version: "3.0"
+config_version: "3.1"
 name: Gboard 紫灰·紧凑
 author: Screenshot-based independent theme
 description: 四行 26 键，200dp 主键区，Gboard 紫灰键帽
@@ -222,6 +222,14 @@ preset_keys:
     send: Eisu_toggle
     select: numbers
     functional: true
+  Keyboard_number_pad:
+    label: "123"
+    send: Eisu_toggle
+    select: number_pad
+  Keyboard_number_pad_back:
+    label: "!?#"
+    send: Eisu_toggle
+    select: numbers
   Keyboard_symbols:
     label: =\<
     send: Eisu_toggle
@@ -638,13 +646,13 @@ preset_keyboards:
         key_text_color: functional_text
         round_corner: 8
         long_click: Menu
-      - click: Emoji
+      - click: Keyboard_number_pad
         width: 10
         label_symbol: " "
         key_back_color: normal_face
         key_text_color: normal_text
         long_click: Mode_switch
-        key_text_size: 24
+        key_text_size: 15
       - click: Space
         width: 40
         label_symbol: " "
@@ -664,6 +672,62 @@ preset_keyboards:
         key_text_color: functional_text
         round_corner: 1000
         composing: Return_raw
+        key_text_size: 26
+  number_pad:
+    name: 九宫格数字
+    width: 23
+    height: 50
+    # Enter ASCII mode to send literal digits and punctuation.
+    ascii_mode: 1
+    reset_ascii_mode: true
+    label_transform: none
+    keys:
+      - { click: "+", width: 15 }
+      - { click: "1", key_text_size: 30 }
+      - { click: "2", width: 24, key_text_size: 30 }
+      - { click: "3", key_text_size: 30 }
+      - { click: "%", width: 15 }
+
+      - { click: "-", width: 15 }
+      - { click: "4", key_text_size: 30 }
+      - { click: "5", width: 24, key_text_size: 30 }
+      - { click: "6", key_text_size: 30 }
+      - { click: "/", width: 15 }
+
+      - { click: "*", width: 15 }
+      - { click: "7", key_text_size: 30 }
+      - { click: "8", width: 24, key_text_size: 30 }
+      - { click: "9", key_text_size: 30 }
+      - click: BackSpace
+        width: 15
+        key_back_color: functional_face
+        key_text_color: functional_text
+        key_text_size: 26
+
+      - click: Keyboard_letters
+        width: 15
+        key_back_color: functional_face
+        key_text_color: functional_text
+        round_corner: 1000
+        key_text_size: 15
+      - click: ","
+        width: 10
+        key_back_color: functional_face
+        key_text_color: functional_text
+      - click: Keyboard_number_pad_back
+        width: 10
+        key_text_size: 15
+      - { click: "0", width: 26, key_text_size: 30 }
+      - { click: "=", width: 14 }
+      - click: "."
+        width: 10
+        key_back_color: functional_face
+        key_text_color: functional_text
+      - click: Return
+        width: 15
+        key_back_color: functional_face
+        key_text_color: functional_text
+        round_corner: 1000
         key_text_size: 26
   symbols:
     name: 更多符号
