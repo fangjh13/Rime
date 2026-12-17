@@ -488,6 +488,8 @@ preset_keyboards:
     import_preset: default
   qwerty_:
     import_preset: default
+  number:
+    import_preset: numbers
   editor:
     name: 编辑键盘
     width: 20
